@@ -8,6 +8,9 @@ const BurgerStack = (props) => {
         <button onClick={() => props.removeFromBurger(ingredient)}>X</button>
       </li>
     ))}
+    {props.ingredients.length === 0 && (
+      <li>No Ingredients</li>
+    )}
   </ul>;
 };
 
