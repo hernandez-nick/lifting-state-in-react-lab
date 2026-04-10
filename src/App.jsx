@@ -1,8 +1,20 @@
-// src/App.jsx
-
+import { useState } from "react";
 import "./App.css";
+import BurgerStack from "./components/BurgerStack/BurgerStack";
+import IngredientList from "./components/IngredientList/IngredientList";
+
 
 const App = () => {
+  const [stack, setStack] = useState([]);
+
+  const addToBurger = (ingredient) => {
+    setStack([...stack, ingredient]);
+  };
+
+  const removeFromBurger = (ingredient) => {
+    setStack(stack.filter((ing) => ing !== ingredient));
+  };
+
   const availableIngredients = [
     { name: "Kaiser Bun", color: "saddlebrown" },
     { name: "Sesame Bun", color: "sandybrown" },
@@ -23,7 +35,10 @@ const App = () => {
   return (
     <main>
       <h1>Burger Stacker</h1>
-      <section>{/* List & Stack components */}</section>
+      <section>
+        <IngredientList ingredients={availableIngredients} addToBurger={addToBurger} />
+        <BurgerStack ingredients={stack} removeFromBurger={removeFromBurger} />
+      </section>
     </main>
   );
 };
